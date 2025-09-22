@@ -1,14 +1,8 @@
 import { motion } from 'framer-motion'
 import { useState, useEffect } from 'react'
 import { 
-  Save, 
-  Plus, 
-  Settings, 
-  Eye, 
-  Trash2, 
-  GripVertical,
-  FileText,
-  Edit
+  Save, Plus, Settings, Eye, Trash2, Grip,
+  FileText, Edit
 } from 'lucide-react'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
@@ -41,6 +35,16 @@ function AssessmentBuilder({ jobId }) {
     autoSave
   } = useAssessmentBuilder(jobId)
 
+  // LOCAL controlled state for title/description
+  const [localTitle, setLocalTitle] = useState(assessment?.title || '')
+  const [localDescription, setLocalDescription] = useState(assessment?.description || '')
+
+  // Sync local state when assessment loads
+  useEffect(() => {
+    setLocalTitle(assessment?.title || '')
+    setLocalDescription(assessment?.description || '')
+  }, [assessment?.title, assessment?.description])
+
   // Auto-save functionality
   useAutoSave(
     assessment,
@@ -50,10 +54,12 @@ function AssessmentBuilder({ jobId }) {
         setLocalChanges(false)
       }
     },
-    3000 // Auto-save every 3 seconds
+    3000
   )
 
   const handleFieldChange = (field, value) => {
+    if(field === 'title') setLocalTitle(value)
+    if(field === 'description') setLocalDescription(value)
     updateField(field, value)
     setLocalChanges(true)
   }
@@ -70,6 +76,7 @@ function AssessmentBuilder({ jobId }) {
 
   const handleAddSection = () => {
     addSection()
+    setBuilderState({ selectedQuestion: null })
     setLocalChanges(true)
   }
 
@@ -85,10 +92,7 @@ function AssessmentBuilder({ jobId }) {
   }
 
   const handleSectionSelect = (sectionId) => {
-    setBuilderState({ 
-      selectedSection: sectionId, 
-      selectedQuestion: null 
-    })
+    setBuilderState({ selectedSection: sectionId, selectedQuestion: null })
   }
 
   if (loading) {
@@ -147,7 +151,7 @@ function AssessmentBuilder({ jobId }) {
                 <Label htmlFor="title">Assessment Title</Label>
                 <Input
                   id="title"
-                  value={assessment?.title || ''}
+                  value={localTitle}
                   onChange={(e) => handleFieldChange('title', e.target.value)}
                   placeholder="e.g. Frontend Developer Assessment"
                 />
@@ -158,7 +162,7 @@ function AssessmentBuilder({ jobId }) {
               <Label htmlFor="description">Description</Label>
               <Textarea
                 id="description"
-                value={assessment?.description || ''}
+                value={localDescription}
                 onChange={(e) => handleFieldChange('description', e.target.value)}
                 placeholder="Describe what this assessment evaluates..."
                 rows={3}
@@ -194,7 +198,7 @@ function AssessmentBuilder({ jobId }) {
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-3">
-                        <GripVertical className="h-4 w-4 text-gray-400" />
+                        <Grip className="h-4 w-4 text-gray-400" />
                         <div>
                           <h4 className="font-medium text-gray-900">
                             {section.title || `Section ${index + 1}`}
@@ -340,3 +344,33 @@ function AssessmentBuilder({ jobId }) {
 }
 
 export default AssessmentBuilder
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

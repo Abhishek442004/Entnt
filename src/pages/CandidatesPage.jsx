@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
-import { Plus, Search, Filter, List, LayoutGrid } from 'lucide-react'
+import { motion as Motion } from 'framer-motion'
+import { useEffect, useState, useMemo } from 'react'
+import { Plus, Search, Filter, List, Grid3X3 } from 'lucide-react'
 import { Button } from '../components/ui/button'
 import { Input } from '../components/ui/input'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs'
@@ -20,35 +20,30 @@ function CandidatesPage() {
   const { 
     candidates, 
     kanbanData,
-    filters, 
     pagination, 
     loading,
     kanbanLoading,
     error,
-    setFilters,
-    refetch,
-    refetchKanban
+    setFilters
   } = useCandidates()
   
   const { openCandidateModal, setCandidatesView } = useStore()
 
-  // Debounced search
-  const debouncedSearch = debounce((term) => {
-    setFilters({ search: term })
-  }, 300)
+  // Memoized debounced search function
+  const debouncedSearch = useMemo(
+    () => debounce((term) => {
+      setFilters({ search: term })
+    }, 300),
+    [setFilters]
+  )
 
   useEffect(() => {
     debouncedSearch(searchTerm)
   }, [searchTerm, debouncedSearch])
 
   useEffect(() => {
-    if (activeView === 'list') {
-      refetch()
-    } else {
-      refetchKanban()
-    }
     setCandidatesView(activeView)
-  }, [activeView, refetch, refetchKanban, setCandidatesView])
+  }, [activeView, setCandidatesView])
 
   const handleViewChange = (view) => {
     setActiveView(view)
@@ -81,14 +76,14 @@ function CandidatesPage() {
   }
 
   return (
-    <motion.div
+    <Motion.div
       variants={containerVariants}
       initial="hidden"
       animate="visible"
       className="space-y-6"
     >
       {/* Header */}
-      <motion.div variants={itemVariants} className="flex items-center justify-between">
+      <Motion.div variants={itemVariants} className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Candidates</h1>
           <p className="text-gray-600 mt-2">Manage candidate applications and pipeline</p>
@@ -100,10 +95,10 @@ function CandidatesPage() {
           <Plus className="h-4 w-4 mr-2" />
           Add Candidate
         </Button>
-      </motion.div>
+      </Motion.div>
 
       {/* Search and View Controls */}
-      <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4">
+      <Motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
           <Input
@@ -124,7 +119,7 @@ function CandidatesPage() {
                 List
               </TabsTrigger>
               <TabsTrigger value="kanban" className="flex items-center gap-2">
-                <LayoutGrid className="h-4 w-4" />
+                <Grid3X3 className="h-4 w-4" />
                 Kanban
               </TabsTrigger>
             </TabsList>
@@ -139,11 +134,11 @@ function CandidatesPage() {
             Filters
           </Button>
         </div>
-      </motion.div>
+      </Motion.div>
 
       {/* Filters Panel */}
       {showFilters && (
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}
           exit={{ opacity: 0, height: 0 }}
@@ -151,28 +146,28 @@ function CandidatesPage() {
           variants={itemVariants}
         >
           <CandidateSearch />
-        </motion.div>
+        </Motion.div>
       )}
 
       {/* Error State */}
       {error && (
-        <motion.div variants={itemVariants}>
+        <Motion.div variants={itemVariants}>
           <div className="bg-red-50 border border-red-200 rounded-lg p-4">
             <p className="text-red-800">{error}</p>
             <Button 
               variant="outline" 
               size="sm" 
-              onClick={activeView === 'list' ? refetch : refetchKanban}
+              onClick={() => window.location.reload()}
               className="mt-2"
             >
               Try Again
             </Button>
           </div>
-        </motion.div>
+        </Motion.div>
       )}
 
       {/* Content */}
-      <motion.div variants={itemVariants}>
+      <Motion.div variants={itemVariants}>
         <Tabs value={activeView} className="space-y-6">
           <TabsContent value="list" className="space-y-6">
             <CandidatesList 
@@ -191,8 +186,8 @@ function CandidatesPage() {
             />
           </TabsContent>
         </Tabs>
-      </motion.div>
-    </motion.div>
+      </Motion.div>
+    </Motion.div>
   )
 }
 

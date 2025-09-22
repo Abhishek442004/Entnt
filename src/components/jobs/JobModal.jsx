@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion as Motion, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../ui/dialog'
 import JobForm from './JobForm'
@@ -6,13 +6,8 @@ import { useStore } from '../../store'
 import { useJob } from '../../hooks/useJobs'
 
 function JobModal() {
-  const { 
-    modals: { jobModal },
-    closeJobModal
-  } = useStore(state => ({
-    modals: state.ui.modals,
-    closeJobModal: state.closeJobModal
-  }))
+  const jobModal = useStore(state => state.ui.modals.jobModal)
+  const closeJobModal = useStore(state => state.closeJobModal)
 
   const { job, loading } = useJob(jobModal.jobId)
 
@@ -38,7 +33,7 @@ function JobModal() {
 
         <AnimatePresence mode="wait">
           {jobModal.open && (
-            <motion.div
+            <Motion.div
               key={jobModal.mode + jobModal.jobId}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -52,7 +47,7 @@ function JobModal() {
                 onSuccess={closeJobModal}
                 onCancel={closeJobModal}
               />
-            </motion.div>
+            </Motion.div>
           )}
         </AnimatePresence>
       </DialogContent>

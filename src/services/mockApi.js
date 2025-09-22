@@ -243,9 +243,12 @@ const candidatesHandlers = [
     try {
       await simulateNetworkConditions()
       
+      console.log('Fetching timeline for candidate:', params.id)
       const timeline = await getCandidateTimeline(params.id)
-      return HttpResponse.json(timeline)
+      console.log('Timeline result:', timeline)
+      return HttpResponse.json(timeline || [])
     } catch (error) {
+      console.error('Timeline error:', error)
       return HttpResponse.json({ error: error.message }, { status: 500 })
     }
   }),
@@ -255,9 +258,12 @@ const candidatesHandlers = [
     try {
       await simulateNetworkConditions()
       
+      console.log('Fetching notes for candidate:', params.id)
       const notes = await getCandidateNotes(params.id)
-      return HttpResponse.json(notes)
+      console.log('Notes result:', notes)
+      return HttpResponse.json(notes || [])
     } catch (error) {
+      console.error('Notes error:', error)
       return HttpResponse.json({ error: error.message }, { status: 500 })
     }
   }),

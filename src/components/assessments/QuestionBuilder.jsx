@@ -4,10 +4,10 @@ import {
   Plus, 
   Edit, 
   Trash2, 
-  GripVertical, 
+  Grip, 
   Settings,
-  ChevronDown,
-  ChevronRight
+  ChevronDownIcon,
+  ChevronRightIcon
 } from 'lucide-react'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
@@ -35,7 +35,6 @@ function QuestionBuilder({ sectionId, questions = [], onQuestionsChange }) {
     addQuestion,
     updateQuestion,
     deleteQuestion,
-    reorderQuestions,
     addQuestionOption,
     updateQuestionOption,
     deleteQuestionOption,
@@ -86,21 +85,12 @@ function QuestionBuilder({ sectionId, questions = [], onQuestionsChange }) {
 
   const containerVariants = {
     hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.03
-      }
-    }
+    visible: { opacity: 1, transition: { staggerChildren: 0.03 } }
   }
 
   const itemVariants = {
     hidden: { opacity: 0, y: 10 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.15 }
-    }
+    visible: { opacity: 1, y: 0, transition: { duration: 0.15 } }
   }
 
   return (
@@ -133,7 +123,7 @@ function QuestionBuilder({ sectionId, questions = [], onQuestionsChange }) {
             className="space-y-4"
           >
             {questions.map((question, index) => {
-              const isExpanded = expandedQuestions[question.id]
+              const isExpanded = expandedQuestions[question.id] || false
               const isSelected = selectedQuestion === question.id
               
               return (
@@ -148,12 +138,12 @@ function QuestionBuilder({ sectionId, questions = [], onQuestionsChange }) {
                       <CollapsibleTrigger asChild>
                         <div className="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50 transition-colors duration-150">
                           <div className="flex items-center space-x-3">
-                            <GripVertical className="h-4 w-4 text-gray-400" />
+                            <Grip className="h-4 w-4 text-gray-400" />
                             <div className="flex items-center space-x-2">
                               {isExpanded ? (
-                                <ChevronDown className="h-4 w-4 text-gray-400" />
+                                <ChevronDownIcon className="h-4 w-4 text-gray-400" />
                               ) : (
-                                <ChevronRight className="h-4 w-4 text-gray-400" />
+                                <ChevronRightIcon className="h-4 w-4 text-gray-400" />
                               )}
                               <span className="text-sm font-medium text-gray-700">
                                 Q{index + 1}
@@ -336,7 +326,6 @@ function QuestionEditor({ question, onUpdate, onAddOption, onUpdateOption, onDel
       {/* Validation Settings */}
       <div className="space-y-3">
         <Label>Validation Rules</Label>
-        
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {isText && (
             <>
@@ -346,10 +335,7 @@ function QuestionEditor({ question, onUpdate, onAddOption, onUpdateOption, onDel
                   type="number"
                   value={question.validation?.minLength || ''}
                   onChange={(e) => onUpdate({
-                    validation: {
-                      ...question.validation,
-                      minLength: e.target.value ? parseInt(e.target.value) : undefined
-                    }
+                    validation: { ...question.validation, minLength: e.target.value ? parseInt(e.target.value) : undefined }
                   })}
                   placeholder="Minimum characters"
                 />
@@ -361,10 +347,7 @@ function QuestionEditor({ question, onUpdate, onAddOption, onUpdateOption, onDel
                   type="number"
                   value={question.validation?.maxLength || ''}
                   onChange={(e) => onUpdate({
-                    validation: {
-                      ...question.validation,
-                      maxLength: e.target.value ? parseInt(e.target.value) : undefined
-                    }
+                    validation: { ...question.validation, maxLength: e.target.value ? parseInt(e.target.value) : undefined }
                   })}
                   placeholder="Maximum characters"
                 />
@@ -380,10 +363,7 @@ function QuestionEditor({ question, onUpdate, onAddOption, onUpdateOption, onDel
                   type="number"
                   value={question.validation?.min || ''}
                   onChange={(e) => onUpdate({
-                    validation: {
-                      ...question.validation,
-                      min: e.target.value ? parseFloat(e.target.value) : undefined
-                    }
+                    validation: { ...question.validation, min: e.target.value ? parseFloat(e.target.value) : undefined }
                   })}
                   placeholder="Minimum value"
                 />
@@ -395,10 +375,7 @@ function QuestionEditor({ question, onUpdate, onAddOption, onUpdateOption, onDel
                   type="number"
                   value={question.validation?.max || ''}
                   onChange={(e) => onUpdate({
-                    validation: {
-                      ...question.validation,
-                      max: e.target.value ? parseFloat(e.target.value) : undefined
-                    }
+                    validation: { ...question.validation, max: e.target.value ? parseFloat(e.target.value) : undefined }
                   })}
                   placeholder="Maximum value"
                 />

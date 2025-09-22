@@ -104,8 +104,7 @@ export const createCandidatesSlice = (set, get) => ({
         pagination: { ...state.candidates.pagination, page: 1 }
       }
     }))
-    // Trigger refetch
-    get().fetchCandidates()
+    // Don't call fetchCandidates here - let useQuery handle the refetch
   },
 
   setCandidatesPage: (page) => {
@@ -115,7 +114,7 @@ export const createCandidatesSlice = (set, get) => ({
         pagination: { ...state.candidates.pagination, page }
       }
     }))
-    get().fetchCandidates()
+    // Don't call fetchCandidates here - let useQuery handle the refetch
   },
 
   setCandidatesPageSize: (pageSize) => {
@@ -125,7 +124,7 @@ export const createCandidatesSlice = (set, get) => ({
         pagination: { ...state.candidates.pagination, pageSize, page: 1 }
       }
     }))
-    get().fetchCandidates()
+    // Don't call fetchCandidates here - let useQuery handle the refetch
   },
 
   createCandidate: async (candidateData) => {

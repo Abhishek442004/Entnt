@@ -1,61 +1,72 @@
-import { clsx } from "clsx"
-import { twMerge } from "tailwind-merge"
+// import { clsx } from "clsx";
+// import { twMerge } from "tailwind-merge"
 
+// export function cn(...inputs) {
+//   return twMerge(clsx(inputs));
+// }
+
+
+// src/lib/utils.js
+import { clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+// Tailwind merge helper
 export function cn(...inputs) {
-  return twMerge(clsx(inputs))
+  return twMerge(clsx(inputs));
+}
+
+// ID / Slug generators
+export function generateId() {
+  return '_' + Math.random().toString(36).substr(2, 9);
+}
+
+export function generateSlug(text) {
+  return text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '');
+}
+
+// Date / Time helpers
+export function formatRelativeTime(date) {
+  const diff = Date.now() - new Date(date).getTime();
+  const minutes = Math.floor(diff / 60000);
+  if (minutes < 60) return `${minutes} minutes ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} hours ago`;
+  const days = Math.floor(hours / 24);
+  return `${days} days ago`;
 }
 
 export function formatDate(date) {
-  return new Intl.DateTimeFormat('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(new Date(date))
+  const d = new Date(date);
+  return d.toLocaleDateString() + ' ' + d.toLocaleTimeString();
 }
 
-export function formatRelativeTime(date) {
-  const now = new Date()
-  const target = new Date(date)
-  const diffInSeconds = Math.floor((now - target) / 1000)
-  
-  if (diffInSeconds < 60) return 'Just now'
-  if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)}m ago`
-  if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)}h ago`
-  if (diffInSeconds < 604800) return `${Math.floor(diffInSeconds / 86400)}d ago`
-  
-  return formatDate(date)
+// Highlight / Mentions
+export function highlightSearchTerm(text, searchTerm) {
+  if (!searchTerm) return text;
+  const regex = new RegExp(`(${searchTerm})`, 'gi');
+  return text.replace(regex, '<mark class="bg-yellow-200 px-1 rounded">$1</mark>');
 }
 
-export function generateSlug(title) {
-  return title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)+/g, '')
-}
-
-export function debounce(func, wait) {
-  let timeout
-  return function executedFunction(...args) {
-    const later = () => {
-      clearTimeout(timeout)
-      func(...args)
-    }
-    clearTimeout(timeout)
-    timeout = setTimeout(later, wait)
+export function extractMentions(text) {
+  const mentionRegex = /@(\w+)/g;
+  const mentions = [];
+  let match;
+  while ((match = mentionRegex.exec(text)) !== null) {
+    mentions.push(match[1]);
   }
+  return mentions;
 }
 
-export function generateId() {
-  return Math.random().toString(36).substr(2, 9)
+export function formatMentions(text, mentionsList) {
+  if (!mentionsList || mentionsList.length === 0) return text;
+  let formattedText = text;
+  mentionsList.forEach(mention => {
+    const mentionRegex = new RegExp(`@${mention.name}`, 'gi');
+    formattedText = formattedText.replace(
+      mentionRegex,
+      `<span class="bg-blue-100 text-blue-800 px-2 py-1 rounded font-medium">@${mention.name}</span>`
+    );
+  });
+  return formattedText;
 }
 
-export function capitalizeFirst(str) {
-  return str.charAt(0).toUpperCase() + str.slice(1)
-}
-
-export function truncateText(text, maxLength) {
-  if (text.length <= maxLength) return text
-  return text.substr(0, maxLength) + '...'
-}

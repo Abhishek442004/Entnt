@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { motion as Motion } from 'framer-motion'
+import { useEffect, useState, useMemo } from 'react'
 import { Plus, Search, Filter } from 'lucide-react'
 import { Button } from '../components/ui/button'
 import { Input } from '../components/ui/input'
@@ -17,28 +17,25 @@ function JobsBoard() {
   
   const { 
     jobs, 
-    filters, 
     pagination, 
     loading, 
     error,
-    setFilters,
-    refetch 
+    setFilters
   } = useJobs()
   
   const { openJobModal } = useStore()
 
-  // Debounced search
-  const debouncedSearch = debounce((term) => {
-    setFilters({ search: term })
-  }, 300)
+  // Memoized debounced search function
+  const debouncedSearch = useMemo(
+    () => debounce((term) => {
+      setFilters({ search: term })
+    }, 300),
+    [setFilters]
+  )
 
   useEffect(() => {
     debouncedSearch(searchTerm)
   }, [searchTerm, debouncedSearch])
-
-  useEffect(() => {
-    refetch()
-  }, [refetch])
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -64,14 +61,14 @@ function JobsBoard() {
   }
 
   return (
-    <motion.div
+    <Motion.div
       variants={containerVariants}
       initial="hidden"
       animate="visible"
       className="space-y-6"
     >
       {/* Header */}
-      <motion.div variants={itemVariants} className="flex items-center justify-between">
+      <Motion.div variants={itemVariants} className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Jobs</h1>
           <p className="text-gray-600 mt-2">Manage your job postings and track applications</p>
@@ -83,10 +80,10 @@ function JobsBoard() {
           <Plus className="h-4 w-4 mr-2" />
           Create Job
         </Button>
-      </motion.div>
+      </Motion.div>
 
       {/* Search and Filters */}
-      <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4">
+      <Motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
           <Input
@@ -108,11 +105,11 @@ function JobsBoard() {
             Filters
           </Button>
         </div>
-      </motion.div>
+      </Motion.div>
 
       {/* Filters Panel */}
       {showFilters && (
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}
           exit={{ opacity: 0, height: 0 }}
@@ -120,34 +117,34 @@ function JobsBoard() {
           variants={itemVariants}
         >
           <JobFilters />
-        </motion.div>
+        </Motion.div>
       )}
 
       {/* Error State */}
       {error && (
-        <motion.div variants={itemVariants}>
+        <Motion.div variants={itemVariants}>
           <div className="bg-red-50 border border-red-200 rounded-lg p-4">
             <p className="text-red-800">{error}</p>
             <Button 
               variant="outline" 
               size="sm" 
-              onClick={refetch}
+              onClick={() => window.location.reload()}
               className="mt-2"
             >
               Try Again
             </Button>
           </div>
-        </motion.div>
+        </Motion.div>
       )}
 
       {/* Jobs List */}
-      <motion.div variants={itemVariants}>
+      <Motion.div variants={itemVariants}>
         <JobsList jobs={jobs} pagination={pagination} loading={loading} />
-      </motion.div>
+      </Motion.div>
 
       {/* Job Modal */}
       <JobModal />
-    </motion.div>
+    </Motion.div>
   )
 }
 

@@ -7,12 +7,14 @@ export function generateSeedData() {
   const candidates = generateCandidates(1000, jobs)
   const assessments = generateAssessments(jobs)
   const timeline = generateCandidateTimeline(candidates)
+  const notes = generateCandidateNotes(candidates)
   
   return {
     jobs,
     candidates,
     assessments,
-    timeline
+    timeline,
+    notes
   }
 }
 
@@ -255,7 +257,7 @@ function generateCandidateTimeline(candidates) {
     }
     
     // Add some random notes
-    if (faker.datatype.boolean(0.3)) {
+    if (Math.random() < 0.3) {
       timeline.push({
         id: generateId(),
         candidateId: candidate.id,
@@ -269,6 +271,31 @@ function generateCandidateTimeline(candidates) {
   })
   
   return timeline.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt))
+}
+
+// Generate candidate notes
+function generateCandidateNotes(candidates) {
+  const notes = []
+  
+  candidates.forEach(candidate => {
+    // Generate 0-3 notes per candidate
+    const noteCount = faker.number.int({ min: 0, max: 3 })
+    
+    for (let i = 0; i < noteCount; i++) {
+      notes.push({
+        id: generateId(),
+        candidateId: candidate.id,
+        content: faker.lorem.paragraph(),
+        authorName: faker.person.fullName(),
+        createdAt: faker.date.between({
+          from: candidate.appliedAt,
+          to: new Date()
+        })
+      })
+    }
+  })
+  
+  return notes.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt))
 }
 
 // Generate specific test data for development

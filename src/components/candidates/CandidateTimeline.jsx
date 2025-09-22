@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 import { 
   Clock, 
   UserPlus, 
@@ -56,7 +56,7 @@ function CandidateTimeline({ timeline = [], loading }) {
     return (
       <div className="space-y-4">
         {Array.from({ length: 5 }).map((_, i) => (
-          <SkeletonListItem key={i} />
+          <SkeletonListItem key={`timeline-skeleton-${i}`} />
         ))}
       </div>
     )
@@ -75,7 +75,7 @@ function CandidateTimeline({ timeline = [], loading }) {
   }
 
   return (
-    <motion.div
+    <Motion.div
       variants={containerVariants}
       initial="hidden"
       animate="visible"
@@ -91,7 +91,7 @@ function CandidateTimeline({ timeline = [], loading }) {
           const isLast = index === timeline.length - 1
           
           return (
-            <motion.div
+            <Motion.div
               key={event.id}
               variants={itemVariants}
               className={cn('relative flex items-start space-x-4 pb-6', isLast && 'pb-0')}
@@ -144,11 +144,11 @@ function CandidateTimeline({ timeline = [], loading }) {
                   </time>
                 </div>
               </div>
-            </motion.div>
+            </Motion.div>
           )
         })}
       </div>
-    </motion.div>
+    </Motion.div>
   )
 }
 

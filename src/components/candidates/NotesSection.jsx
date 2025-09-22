@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 import { useState } from 'react'
-import { MessageSquare, Send, At } from 'lucide-react'
+import { MessageSquare, Send, AtSign } from 'lucide-react'
 import { Button } from '../ui/button'
 import { Textarea } from '../ui/textarea'
 import { Badge } from '../ui/badge'
@@ -34,7 +34,7 @@ function NotesSection({ candidateId, notes = [], loading }) {
       })
       setNewNote('')
       toast.success('Note added successfully!')
-    } catch (error) {
+    } catch {
       toast.error('Failed to add note')
     }
   }
@@ -52,7 +52,6 @@ function NotesSection({ candidateId, notes = [], loading }) {
   }
 
   const insertMention = (mention) => {
-    const cursorPos = newNote.length
     const newText = newNote + `@${mention.name} `
     setNewNote(newText)
     setShowMentions(false)
@@ -81,7 +80,7 @@ function NotesSection({ candidateId, notes = [], loading }) {
     return (
       <div className="space-y-4">
         {Array.from({ length: 3 }).map((_, i) => (
-          <SkeletonListItem key={i} />
+          <SkeletonListItem key={`notes-skeleton-${i}`} />
         ))}
       </div>
     )
@@ -90,7 +89,7 @@ function NotesSection({ candidateId, notes = [], loading }) {
   return (
     <div className="space-y-6">
       {/* Add New Note */}
-      <motion.div
+      <Motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.15 }}
@@ -108,7 +107,7 @@ function NotesSection({ candidateId, notes = [], loading }) {
           
           {/* Mentions Dropdown */}
           {showMentions && (
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
@@ -121,14 +120,14 @@ function NotesSection({ candidateId, notes = [], loading }) {
                   onClick={() => insertMention(mention)}
                   className="w-full px-4 py-2 text-left hover:bg-gray-50 flex items-center space-x-2 transition-colors duration-150"
                 >
-                  <At className="h-4 w-4 text-blue-600" />
+                  <AtSign className="h-4 w-4 text-blue-600" />
                   <div>
                     <p className="font-medium text-gray-900">{mention.name}</p>
                     <p className="text-xs text-gray-500">{mention.email}</p>
                   </div>
                 </button>
               ))}
-            </motion.div>
+            </Motion.div>
           )}
         </div>
 
@@ -155,18 +154,18 @@ function NotesSection({ candidateId, notes = [], loading }) {
             )}
           </Button>
         </div>
-      </motion.div>
+      </Motion.div>
 
       {/* Notes List */}
       {notes.length > 0 ? (
-        <motion.div
+        <Motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
           className="space-y-4"
         >
           {notes.map((note) => (
-            <motion.div
+            <Motion.div
               key={note.id}
               variants={itemVariants}
               className="bg-gray-50 rounded-lg p-4 border border-gray-200"
@@ -199,17 +198,17 @@ function NotesSection({ candidateId, notes = [], loading }) {
               {note.mentions && note.mentions.length > 0 && (
                 <div className="flex flex-wrap gap-1 mt-3">
                   {note.mentions.map((mention, index) => (
-                    <Badge key={index} variant="outline" className="text-xs">
+                    <Badge key={`${note.id}-mention-${index}`} variant="outline" className="text-xs">
                       @{mention}
                     </Badge>
                   ))}
                 </div>
               )}
-            </motion.div>
+            </Motion.div>
           ))}
-        </motion.div>
+        </Motion.div>
       ) : (
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.15 }}
@@ -220,7 +219,7 @@ function NotesSection({ candidateId, notes = [], loading }) {
           <p className="text-sm text-gray-400 mt-2">
             Add your first note about this candidate above
           </p>
-        </motion.div>
+        </Motion.div>
       )}
     </div>
   )

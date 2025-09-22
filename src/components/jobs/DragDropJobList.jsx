@@ -1,6 +1,6 @@
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { GripVertical } from 'lucide-react'
+import { Grip } from 'lucide-react'
 import JobCard from './JobCard'
 import { cn } from '../../lib/utils'
 
@@ -40,7 +40,7 @@ function DragDropJobList({ job }) {
             'p-1 rounded hover:bg-gray-200'
           )}
         >
-          <GripVertical className="h-4 w-4 text-gray-400" />
+          <Grip className="h-4 w-4 text-gray-400" />
         </div>
 
         {/* Job Card */}

@@ -1,5 +1,5 @@
 import React from 'react'
-import { AlertTriangle, RefreshCw } from 'lucide-react'
+import { AlertTriangle, RotateCcw } from 'lucide-react'
 import { Button } from '../ui/button'
 
 class ErrorBoundary extends React.Component {
@@ -49,7 +49,7 @@ class ErrorBoundary extends React.Component {
                 onClick={this.handleReset}
                 className="w-full"
               >
-                <RefreshCw className="h-4 w-4 mr-2" />
+                <RotateCcw className="h-4 w-4 mr-2" />
                 Try Again
               </Button>
               

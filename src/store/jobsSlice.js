@@ -64,8 +64,7 @@ export const createJobsSlice = (set, get) => ({
         pagination: { ...state.jobs.pagination, page: 1 }
       }
     }))
-    // Trigger refetch
-    get().fetchJobs()
+    // Don't call fetchJobs here - let useQuery handle the refetch
   },
 
   setJobsPage: (page) => {
@@ -75,7 +74,7 @@ export const createJobsSlice = (set, get) => ({
         pagination: { ...state.jobs.pagination, page }
       }
     }))
-    get().fetchJobs()
+    // Don't call fetchJobs here - let useQuery handle the refetch
   },
 
   setJobsPageSize: (pageSize) => {
@@ -85,14 +84,14 @@ export const createJobsSlice = (set, get) => ({
         pagination: { ...state.jobs.pagination, pageSize, page: 1 }
       }
     }))
-    get().fetchJobs()
+    // Don't call fetchJobs here - let useQuery handle the refetch
   },
 
   setJobsSort: (sort) => {
     set(state => ({
       jobs: { ...state.jobs, sort }
     }))
-    get().fetchJobs()
+    // Don't call fetchJobs here - let useQuery handle the refetch
   },
 
   createJob: async (jobData) => {

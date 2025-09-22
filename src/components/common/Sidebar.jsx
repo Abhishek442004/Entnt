@@ -4,8 +4,8 @@ import {
   Home, 
   Briefcase, 
   Users, 
-  ClipboardList, 
-  BarChart3,
+  Clipboard, 
+  BarChart,
   Settings,
   Plus
 } from 'lucide-react'
@@ -17,8 +17,8 @@ const navigationItems = [
   { name: 'Dashboard', href: '/dashboard', icon: Home },
   { name: 'Jobs', href: '/jobs', icon: Briefcase },
   { name: 'Candidates', href: '/candidates', icon: Users },
-  { name: 'Assessments', href: '/assessments', icon: ClipboardList },
-  { name: 'Analytics', href: '/analytics', icon: BarChart3 },
+  { name: 'Assessments', href: '/assessments', icon: Clipboard },
+  { name: 'Analytics', href: '/analytics', icon: BarChart },
   { name: 'Settings', href: '/settings', icon: Settings },
 ]
 

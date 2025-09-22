@@ -114,7 +114,7 @@ export function SkeletonTable({ rows = 5, columns = 4, className = '' }) {
       <div className="bg-gray-50 p-4">
         <div className="flex space-x-4">
           {Array.from({ length: columns }).map((_, i) => (
-            <div key={i} className="flex-1">
+            <div key={`header-${i}`} className="flex-1">
               <div className="h-4 bg-gray-200 rounded animate-pulse"></div>
             </div>
           ))}
@@ -123,10 +123,10 @@ export function SkeletonTable({ rows = 5, columns = 4, className = '' }) {
       
       {/* Table rows */}
       {Array.from({ length: rows }).map((_, rowIndex) => (
-        <div key={rowIndex} className="p-4 border-t">
+        <div key={`row-${rowIndex}`} className="p-4 border-t">
           <div className="flex space-x-4 animate-pulse">
             {Array.from({ length: columns }).map((_, colIndex) => (
-              <div key={colIndex} className="flex-1">
+              <div key={`row-${rowIndex}-col-${colIndex}`} className="flex-1">
                 <div className="h-4 bg-gray-200 rounded"></div>
               </div>
             ))}

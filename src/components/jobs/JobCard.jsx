@@ -1,13 +1,13 @@
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { 
   MapPin, 
   Calendar, 
   Users, 
-  MoreVertical, 
+  EllipsisVertical, // renamed for MoreVertical
   Edit, 
   Archive, 
-  Unarchive,
+  ArchiveRestore,
   Trash2,
   ExternalLink
 } from 'lucide-react'
@@ -33,9 +33,7 @@ function JobCard({ job, isDragOverlay = false }) {
 
   const isActive = job.status === JOB_STATUSES.ACTIVE
   
-  const handleEdit = () => {
-    openJobModal('edit', job.id)
-  }
+  const handleEdit = () => openJobModal('edit', job.id)
 
   const handleArchive = () => {
     if (isActive) {
@@ -60,15 +58,17 @@ function JobCard({ job, isDragOverlay = false }) {
   }
 
   return (
-    <motion.div
+    <Motion.div
       whileHover={!isDragOverlay ? { scale: 1.01 } : {}}
       transition={{ duration: 0.1 }}
     >
-      <Card className={cn(
-        'hover:shadow-md transition-all duration-150 cursor-pointer',
-        isDragOverlay && 'shadow-2xl rotate-2 scale-105',
-        !isActive && 'opacity-75 bg-gray-50'
-      )}>
+      <Card
+        className={cn(
+          'hover:shadow-md transition-all duration-150 cursor-pointer',
+          isDragOverlay && 'shadow-2xl rotate-2 scale-105',
+          !isActive && 'opacity-75 bg-gray-50'
+        )}
+      >
         <CardContent className="p-6">
           <div className="flex items-start justify-between">
             <div className="flex-1 min-w-0">
@@ -80,7 +80,7 @@ function JobCard({ job, isDragOverlay = false }) {
                       {job.title}
                     </h3>
                   </Link>
-                  
+
                   <div className="flex items-center space-x-4 mt-2 text-sm text-gray-500">
                     {job.location && (
                       <div className="flex items-center space-x-1">
@@ -88,7 +88,7 @@ function JobCard({ job, isDragOverlay = false }) {
                         <span>{job.location}</span>
                       </div>
                     )}
-                    
+
                     <div className="flex items-center space-x-1">
                       <Calendar className="h-4 w-4" />
                       <span>{formatRelativeTime(job.createdAt)}</span>
@@ -105,29 +105,30 @@ function JobCard({ job, isDragOverlay = false }) {
                   <Badge variant={isActive ? 'default' : 'secondary'}>
                     {isActive ? 'Active' : 'Archived'}
                   </Badge>
-                  
+
                   {!isDragOverlay && (
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button variant="ghost" size="sm" className="p-1">
-                          <MoreVertical className="h-4 w-4" />
+                          <EllipsisVertical className="h-4 w-4" />
                         </Button>
                       </DropdownMenuTrigger>
+
                       <DropdownMenuContent align="end" className="w-48">
                         <DropdownMenuItem onClick={handleEdit}>
                           <Edit className="h-4 w-4 mr-2" />
                           Edit Job
                         </DropdownMenuItem>
-                        
+
                         <Link to={`/jobs/${job.id}`}>
                           <DropdownMenuItem>
                             <ExternalLink className="h-4 w-4 mr-2" />
                             View Details
                           </DropdownMenuItem>
                         </Link>
-                        
+
                         <DropdownMenuSeparator />
-                        
+
                         <DropdownMenuItem onClick={handleArchive}>
                           {isActive ? (
                             <>
@@ -136,15 +137,15 @@ function JobCard({ job, isDragOverlay = false }) {
                             </>
                           ) : (
                             <>
-                              <Unarchive className="h-4 w-4 mr-2" />
+                              <ArchiveRestore className="h-4 w-4 mr-2" />
                               Unarchive Job
                             </>
                           )}
                         </DropdownMenuItem>
-                        
+
                         <DropdownMenuSeparator />
-                        
-                        <DropdownMenuItem 
+
+                        <DropdownMenuItem
                           onClick={handleDelete}
                           className="text-red-600 focus:text-red-600"
                         >
@@ -182,15 +183,13 @@ function JobCard({ job, isDragOverlay = false }) {
 
               {/* Job Salary */}
               {job.salary && (
-                <div className="text-sm font-medium text-green-600">
-                  {job.salary}
-                </div>
+                <div className="text-sm font-medium text-green-600">{job.salary}</div>
               )}
             </div>
           </div>
         </CardContent>
       </Card>
-    </motion.div>
+    </Motion.div>
   )
 }
 

@@ -79,7 +79,7 @@ export function useAssessment(jobId) {
 
   return {
     // Data
-    assessment: assessment || assessments.current,
+    assessment: assessments.current || assessment,
     responses: assessments.responses,
     previewMode: assessments.previewMode,
     builderState: assessments.builderState,
@@ -274,3 +274,25 @@ export function useConditionalLogic(assessment, responses) {
 
   return { shouldShowQuestion }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

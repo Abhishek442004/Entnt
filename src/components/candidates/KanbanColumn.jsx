@@ -83,17 +83,17 @@ function KanbanColumn({ id, title, candidates = [], stage, searchTerm = '' }) {
     <div
       ref={setNodeRef}
       className={cn(
-        'bg-gray-50 rounded-lg p-4 min-h-[600px] flex flex-col transition-all duration-150',
+        'bg-gray-50 rounded-lg p-3 min-h-[600px] flex flex-col transition-all duration-150 w-full',
         isOver && 'bg-blue-50 border-2 border-blue-300 border-dashed'
       )}
     >
       {/* Column Header */}
-      <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
+      <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-200">
         <div className="flex items-center space-x-2">
-          <h3 className="font-medium text-gray-900">{title}</h3>
+          <h3 className="font-medium text-gray-900 text-sm">{title}</h3>
           <Badge 
             variant="secondary" 
-            className={cn('text-xs', STAGE_COLORS[stage])}
+            className={cn('text-xs px-2 py-1', STAGE_COLORS[stage])}
           >
             {candidates.length}
           </Badge>
@@ -101,13 +101,13 @@ function KanbanColumn({ id, title, candidates = [], stage, searchTerm = '' }) {
       </div>
 
       {/* Column Content */}
-      <div className="flex-1 space-y-3">
+      <div className="flex-1 space-y-2">
         {candidates.length === 0 ? (
-          <div className="text-center py-8 text-gray-500">
-            <div className="w-12 h-12 bg-gray-200 rounded-full mx-auto mb-3 flex items-center justify-center">
+          <div className="text-center py-6 text-gray-500">
+            <div className="w-8 h-8 bg-gray-200 rounded-full mx-auto mb-2 flex items-center justify-center">
               <span className="text-gray-400 text-xs">0</span>
             </div>
-            <p className="text-sm">
+            <p className="text-xs">
               {searchTerm ? 'No matches' : `No candidates in ${title.toLowerCase()}`}
             </p>
           </div>
@@ -117,7 +117,7 @@ function KanbanColumn({ id, title, candidates = [], stage, searchTerm = '' }) {
               variants={containerVariants}
               initial="hidden"
               animate="visible"
-              className="space-y-3"
+              className="space-y-2"
             >
               {candidates.map((candidate) => (
                 <motion.div key={candidate.id} variants={itemVariants}>

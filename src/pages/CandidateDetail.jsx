@@ -1,5 +1,4 @@
-import { motion } from 'framer-motion'
-import { useEffect } from 'react'
+import { motion as Motion } from 'framer-motion'
 import { useParams, Link } from 'react-router-dom'
 import { 
   ArrowLeft, 
@@ -22,7 +21,7 @@ import LoadingSpinner, { PageLoading } from '../components/common/LoadingSpinner
 import { useCandidate } from '../hooks/useCandidates'
 import { useStore } from '../store'
 import { formatDate } from '../lib/utils'
-import { STAGE_COLORS, STAGE_LABELS } from '../../utils/constants'
+import { STAGE_COLORS, STAGE_LABELS } from '../utils/constants'
 
 function CandidateDetail() {
   const { id } = useParams()
@@ -80,14 +79,14 @@ function CandidateDetail() {
   }
 
   return (
-    <motion.div
+    <Motion.div
       variants={containerVariants}
       initial="hidden"
       animate="visible"
       className="space-y-8"
     >
       {/* Header */}
-      <motion.div variants={itemVariants}>
+      <Motion.div variants={itemVariants}>
         <div className="flex items-center space-x-4 mb-6">
           <Link to="/candidates">
             <Button variant="outline" size="sm">
@@ -156,12 +155,12 @@ function CandidateDetail() {
             </div>
           </div>
         </div>
-      </motion.div>
+      </Motion.div>
 
       {/* Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Main Content */}
-        <motion.div variants={itemVariants} className="lg:col-span-2 space-y-6">
+        <Motion.div variants={itemVariants} className="lg:col-span-2 space-y-6">
           {/* Cover Letter */}
           {candidate.coverLetter && (
             <Card>
@@ -174,7 +173,7 @@ function CandidateDetail() {
               <CardContent>
                 <div className="prose prose-sm max-w-none text-gray-700">
                   {candidate.coverLetter.split('\n').map((paragraph, index) => (
-                    <p key={index} className="mb-3 last:mb-0">
+                    <p key={`cover-letter-${index}`} className="mb-3 last:mb-0">
                       {paragraph}
                     </p>
                   ))}
@@ -221,10 +220,10 @@ function CandidateDetail() {
               />
             </CardContent>
           </Card>
-        </motion.div>
+        </Motion.div>
 
         {/* Sidebar */}
-        <motion.div variants={itemVariants} className="space-y-6">
+        <Motion.div variants={itemVariants} className="space-y-6">
           {/* Candidate Details */}
           <Card>
             <CardHeader>
@@ -347,9 +346,9 @@ function CandidateDetail() {
               </div>
             </CardContent>
           </Card>
-        </motion.div>
+        </Motion.div>
       </div>
-    </motion.div>
+    </Motion.div>
   )
 }
 

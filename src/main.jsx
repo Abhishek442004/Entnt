@@ -1,25 +1,84 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import App from './App.jsx'
-import '../src/styles/global.css'
+// import React from 'react'
+// import ReactDOM from 'react-dom/client'
+// import App from './App.jsx'
+// import '../src/styles/global.css'
 
 
-// Initialize MSW for API mocking
+// // Initialize MSW for API mocking
+// async function enableMocking() {
+//   if (typeof window === 'undefined') {
+//     return
+//   }
+
+//   const { worker } = await import('./services/mockApi.js')
+//   return worker.start({
+//     onUnhandledRequest: 'bypass',
+//   })
+// }
+
+// enableMocking().then(() => {
+//   ReactDOM.createRoot(document.getElementById('root')).render(
+//     <React.StrictMode>
+//       <App />
+//     </React.StrictMode>,
+//   )
+// })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App.jsx';
+// import '../src/styles/global.css';
+import './index.css';
+
+
+// Initialize MSW for API mocking (development only)
 async function enableMocking() {
-  if (typeof window === 'undefined') {
-    return
-  }
+  // Skip in production or if window is undefined (SSR / Node)
+  if (import.meta.env.PROD || typeof window === 'undefined') return;
 
-  const { worker } = await import('./services/mockApi.js')
-  return worker.start({
-    onUnhandledRequest: 'bypass',
-  })
+  try {
+    // Initialize database first
+    const { initializeDatabase, clearDatabase } = await import('./services/database.js');
+    
+    // For development, you can uncomment the next line to clear and re-initialize the database
+    // await clearDatabase();
+    
+    await initializeDatabase();
+    
+    const { worker } = await import('./services/mockApi.js');
+    return worker.start({
+      onUnhandledRequest: 'bypass', // allow real network requests for unhandled calls
+    });
+  } catch (err) {
+    console.error('MSW worker failed to start:', err);
+  }
 }
 
+// Start MSW and then render the app
 enableMocking().then(() => {
-  ReactDOM.createRoot(document.getElementById('root')).render(
+  const root = ReactDOM.createRoot(document.getElementById('root'));
+  root.render(
     <React.StrictMode>
       <App />
-    </React.StrictMode>,
-  )
-})
+    </React.StrictMode>
+  );
+});

@@ -9,7 +9,7 @@ import {
   Calendar, 
   DollarSign,
   Archive,
-  Unarchive,
+  ArchiveRestore,
   ExternalLink
 } from 'lucide-react'
 import { Button } from '../components/ui/button'
@@ -194,7 +194,7 @@ function JobDetail() {
                 </>
               ) : (
                 <>
-                  <Unarchive className="h-4 w-4 mr-2" />
+                  <ArchiveRestore className="h-4 w-4 mr-2" />
                   Unarchive
                 </>
               )}
@@ -216,7 +216,7 @@ function JobDetail() {
               <CardContent>
                 <div className="prose prose-sm max-w-none text-gray-700">
                   {job.description.split('\n').map((paragraph, index) => (
-                    <p key={index} className="mb-3 last:mb-0">
+                    <p key={`description-${index}`} className="mb-3 last:mb-0">
                       {paragraph}
                     </p>
                   ))}
@@ -234,7 +234,7 @@ function JobDetail() {
               <CardContent>
                 <div className="prose prose-sm max-w-none text-gray-700">
                   {job.requirements.split('\n').map((requirement, index) => (
-                    <p key={index} className="mb-3 last:mb-0">
+                    <p key={`requirements-${index}`} className="mb-3 last:mb-0">
                       {requirement}
                     </p>
                   ))}

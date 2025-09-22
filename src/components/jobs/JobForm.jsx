@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -16,7 +16,7 @@ import {
   SelectValue,
 } from '../ui/select'
 import { useJobs } from '../../hooks/useJobs'
-import { jobSchema, validateJob } from '../../utils/validation'
+import { jobSchema } from '../../utils/validation'
 import { generateSlug } from '../../lib/utils'
 import { JOB_STATUSES, JOB_TAGS } from '../../utils/constants'
 import { InlineSpinner } from '../common/LoadingSpinner'
@@ -26,7 +26,7 @@ function JobForm({ job = null, loading = false, onSuccess, onCancel }) {
   const [customTag, setCustomTag] = useState('')
   const [slugError, setSlugError] = useState('')
   
-  const { createJob, updateJob, isCreating, isUpdating, jobs } = useJobs()
+  const { createJob, updateJob, isCreating, isUpdating } = useJobs()
   
   const isEdit = !!job
   const isSubmitting = isCreating || isUpdating
@@ -67,16 +67,11 @@ function JobForm({ job = null, loading = false, onSuccess, onCancel }) {
   // Validate slug uniqueness
   useEffect(() => {
     if (watchedSlug) {
-      const existingJob = jobs?.find(j => 
-        j.slug === watchedSlug && j.id !== job?.id
-      )
-      if (existingJob) {
-        setSlugError('This slug is already in use')
-      } else {
-        setSlugError('')
-      }
+      // For now, we'll skip the uniqueness check to prevent infinite loops
+      // This can be implemented with a debounced API call if needed
+      setSlugError('')
     }
-  }, [watchedSlug, jobs, job?.id])
+  }, [watchedSlug])
 
   const handleTagAdd = (tag) => {
     if (!selectedTags.includes(tag)) {
@@ -134,7 +129,7 @@ function JobForm({ job = null, loading = false, onSuccess, onCancel }) {
   }
 
   return (
-    <motion.div
+    <Motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.15 }}
@@ -324,7 +319,7 @@ function JobForm({ job = null, loading = false, onSuccess, onCancel }) {
           </Button>
         </div>
       </form>
-    </motion.div>
+    </Motion.div>
   )
 }
 

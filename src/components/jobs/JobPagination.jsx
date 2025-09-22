@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import { Button } from '../ui/button'
 import {
   Select,
@@ -102,14 +102,14 @@ function JobPagination({ pagination }) {
             disabled={!canGoPrevious}
             className="p-2"
           >
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronLeftIcon className="h-4 w-4" />
           </Button>
           
           {/* Page Numbers */}
           {getVisiblePages().map((pageNum, index) => {
             if (pageNum === '...') {
               return (
-                <span key={index} className="px-2 py-1 text-gray-500">
+                <span key={`ellipsis-${index}`} className="px-2 py-1 text-gray-500">
                   ...
                 </span>
               )
@@ -141,7 +141,7 @@ function JobPagination({ pagination }) {
             disabled={!canGoNext}
             className="p-2"
           >
-            <ChevronRight className="h-4 w-4" />
+            <ChevronRightIcon className="h-4 w-4" />
           </Button>
         </div>
       </div>

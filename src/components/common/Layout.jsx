@@ -11,7 +11,7 @@ function Layout() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      
+
       <div className="flex pt-16">
         <AnimatePresence mode="wait">
           {sidebarOpen && (
@@ -28,14 +28,9 @@ function Layout() {
         </AnimatePresence>
 
         <motion.main
-          animate={{
-            marginLeft: sidebarOpen ? 280 : 0
-          }}
+          animate={{ marginLeft: sidebarOpen ? 280 : 0 }}
           transition={{ duration: 0.15, ease: 'easeOut' }}
-          className={cn(
-            'flex-1 min-h-screen',
-            'transition-all duration-150 ease-out'
-          )}
+          className={cn('flex-1 min-h-screen', 'transition-all duration-150 ease-out')}
         >
           <div className="container mx-auto px-6 py-8 max-w-7xl">
             <motion.div

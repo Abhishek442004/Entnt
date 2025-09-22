@@ -49,12 +49,24 @@ function KanbanBoard({ kanbanData = {}, loading, searchTerm = '' }) {
 
   if (loading) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         {Object.keys(CANDIDATE_STAGES).map((stage) => (
-          <div key={stage} className="bg-gray-50 rounded-lg p-4 space-y-4">
-            <div className="h-6 bg-gray-200 rounded animate-pulse"></div>
+          <div key={stage} className="bg-gray-50 rounded-lg p-3 space-y-3">
+            <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-200">
+              <div className="h-4 bg-gray-200 rounded animate-pulse w-20"></div>
+              <div className="h-5 bg-gray-200 rounded-full animate-pulse w-6"></div>
+            </div>
             {Array.from({ length: 3 }).map((_, i) => (
-              <SkeletonListItem key={i} />
+              <div key={`kanban-skeleton-${i}`} className="bg-white rounded-lg border p-3">
+                <div className="flex items-start space-x-3">
+                  <div className="h-8 w-8 bg-gray-200 rounded-full animate-pulse"></div>
+                  <div className="flex-1 space-y-2">
+                    <div className="h-4 bg-gray-200 rounded animate-pulse w-3/4"></div>
+                    <div className="h-3 bg-gray-200 rounded animate-pulse w-1/2"></div>
+                    <div className="h-3 bg-gray-200 rounded animate-pulse w-1/3"></div>
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
         ))}
@@ -115,7 +127,7 @@ function KanbanBoard({ kanbanData = {}, loading, searchTerm = '' }) {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6 overflow-x-auto pb-4"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 overflow-x-auto pb-4"
           style={{ minHeight: '600px' }}
         >
           {Object.entries(CANDIDATE_STAGES).map(([stage, stageKey]) => {
@@ -154,10 +166,10 @@ function KanbanBoard({ kanbanData = {}, loading, searchTerm = '' }) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3, duration: 0.15 }}
-        className="bg-white rounded-lg border p-6"
+        className="bg-white rounded-lg border p-4"
       >
-        <h3 className="text-lg font-medium text-gray-900 mb-4">Pipeline Summary</h3>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <h3 className="text-base font-medium text-gray-900 mb-3">Pipeline Summary</h3>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
           {Object.entries(CANDIDATE_STAGES).map(([stage, stageKey]) => {
             const candidates = kanbanData[stageKey] || []
             const filteredCount = filterCandidates(candidates).length
@@ -165,10 +177,10 @@ function KanbanBoard({ kanbanData = {}, loading, searchTerm = '' }) {
             
             return (
               <div key={stage} className="text-center">
-                <div className="text-2xl font-bold text-blue-600">
+                <div className="text-xl font-bold text-blue-600">
                   {searchTerm ? filteredCount : totalCount}
                 </div>
-                <div className="text-sm text-gray-600">{STAGE_LABELS[stageKey]}</div>
+                <div className="text-xs text-gray-600">{STAGE_LABELS[stageKey]}</div>
                 {searchTerm && totalCount !== filteredCount && (
                   <div className="text-xs text-gray-400">
                     of {totalCount} total
