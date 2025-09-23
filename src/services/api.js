@@ -9,6 +9,12 @@ class ApiError extends Error {
   }
 }
 
+function withBase(path) {
+  // Ensure leading slash so requests target same-origin and MSW can intercept
+  if (!path.startsWith('/')) return `/${path}`
+  return path
+}
+
 async function handleResponse(response) {
   if (!response.ok) {
     const error = await response.json().catch(() => ({ error: 'Network error' }))
@@ -16,6 +22,16 @@ async function handleResponse(response) {
   }
   
   return response.json()
+}
+
+async function safeFetch(input, init) {
+  // If MSW not ready on first paint, retry once after a tick
+  try {
+    return await fetch(input, init)
+  } catch (err) {
+    await new Promise(r => setTimeout(r, 50))
+    return fetch(input, init)
+  }
 }
 
 // Jobs API
@@ -28,17 +44,17 @@ export const jobsApi = {
       }
     })
     
-    const response = await fetch(`${API_ENDPOINTS.JOBS}?${searchParams}`)
+    const response = await safeFetch(`${withBase(API_ENDPOINTS.JOBS)}?${searchParams}`)
     return handleResponse(response)
   },
 
   async getById(id) {
-    const response = await fetch(`${API_ENDPOINTS.JOBS}/${id}`)
+    const response = await safeFetch(`${withBase(API_ENDPOINTS.JOBS)}/${id}`)
     return handleResponse(response)
   },
 
   async create(jobData) {
-    const response = await fetch(API_ENDPOINTS.JOBS, {
+    const response = await safeFetch(withBase(API_ENDPOINTS.JOBS), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -49,7 +65,7 @@ export const jobsApi = {
   },
 
   async update(id, updates) {
-    const response = await fetch(`${API_ENDPOINTS.JOBS}/${id}`, {
+    const response = await safeFetch(`${withBase(API_ENDPOINTS.JOBS)}/${id}`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -60,7 +76,7 @@ export const jobsApi = {
   },
 
   async reorder(id, fromOrder, toOrder) {
-    const response = await fetch(`${API_ENDPOINTS.JOBS}/${id}/reorder`, {
+    const response = await safeFetch(`${withBase(API_ENDPOINTS.JOBS)}/${id}/reorder`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -71,7 +87,7 @@ export const jobsApi = {
   },
 
   async delete(id) {
-    const response = await fetch(`${API_ENDPOINTS.JOBS}/${id}`, {
+    const response = await safeFetch(`${withBase(API_ENDPOINTS.JOBS)}/${id}`, {
       method: 'DELETE',
     })
     return handleResponse(response)
@@ -88,17 +104,17 @@ export const candidatesApi = {
       }
     })
     
-    const response = await fetch(`${API_ENDPOINTS.CANDIDATES}?${searchParams}`)
+    const response = await safeFetch(`${withBase(API_ENDPOINTS.CANDIDATES)}?${searchParams}`)
     return handleResponse(response)
   },
 
   async getById(id) {
-    const response = await fetch(`${API_ENDPOINTS.CANDIDATES}/${id}`)
+    const response = await safeFetch(`${withBase(API_ENDPOINTS.CANDIDATES)}/${id}`)
     return handleResponse(response)
   },
 
   async create(candidateData) {
-    const response = await fetch(API_ENDPOINTS.CANDIDATES, {
+    const response = await safeFetch(withBase(API_ENDPOINTS.CANDIDATES), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -109,7 +125,7 @@ export const candidatesApi = {
   },
 
   async update(id, updates) {
-    const response = await fetch(`${API_ENDPOINTS.CANDIDATES}/${id}`, {
+    const response = await safeFetch(`${withBase(API_ENDPOINTS.CANDIDATES)}/${id}`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -120,17 +136,17 @@ export const candidatesApi = {
   },
 
   async getTimeline(id) {
-    const response = await fetch(`${API_ENDPOINTS.CANDIDATES}/${id}/timeline`)
+    const response = await safeFetch(`${withBase(API_ENDPOINTS.CANDIDATES)}/${id}/timeline`)
     return handleResponse(response)
   },
 
   async getNotes(id) {
-    const response = await fetch(`${API_ENDPOINTS.CANDIDATES}/${id}/notes`)
+    const response = await safeFetch(`${withBase(API_ENDPOINTS.CANDIDATES)}/${id}/notes`)
     return handleResponse(response)
   },
 
   async addNote(id, noteData) {
-    const response = await fetch(`${API_ENDPOINTS.CANDIDATES}/${id}/notes`, {
+    const response = await safeFetch(`${withBase(API_ENDPOINTS.CANDIDATES)}/${id}/notes`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -144,12 +160,12 @@ export const candidatesApi = {
 // Assessments API
 export const assessmentsApi = {
   async getByJobId(jobId) {
-    const response = await fetch(`${API_ENDPOINTS.ASSESSMENTS}/${jobId}`)
+    const response = await safeFetch(`${withBase(API_ENDPOINTS.ASSESSMENTS)}/${jobId}`)
     return handleResponse(response)
   },
 
   async save(jobId, assessmentData) {
-    const response = await fetch(`${API_ENDPOINTS.ASSESSMENTS}/${jobId}`, {
+    const response = await safeFetch(`${withBase(API_ENDPOINTS.ASSESSMENTS)}/${jobId}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -160,7 +176,7 @@ export const assessmentsApi = {
   },
 
   async submit(jobId, responseData) {
-    const response = await fetch(`${API_ENDPOINTS.ASSESSMENTS}/${jobId}/submit`, {
+    const response = await safeFetch(`${withBase(API_ENDPOINTS.ASSESSMENTS)}/${jobId}/submit`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

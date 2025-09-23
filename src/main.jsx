@@ -56,22 +56,28 @@ async function enableMocking() {
   if (typeof window === 'undefined') return;
 
   try {
-    // Initialize database first
     const { initializeDatabase, clearDatabase } = await import('./services/database.js');
     
-    // For development, you can uncomment the next line to clear and re-initialize the database
-    // await clearDatabase();
+
     
     await initializeDatabase();
     
     const { worker } = await import('./services/mockApi.js');
-    return worker.start({
+    const registration = await worker.start({
       onUnhandledRequest: 'bypass', // allow real network requests for unhandled calls
       serviceWorker: {
         url: '/mockServiceWorker.js', // explicit path for prod hosting
       },
       quiet: true,
     });
+    // Mark MSW ready for the app; if the controller isn't set yet, enable local DB fallback
+    if (typeof window !== 'undefined') {
+      window.__MSW_READY = !!navigator.serviceWorker?.controller;
+      if (!window.__MSW_READY) {
+        window.__USE_LOCAL_DB = true;
+      }
+    }
+    return registration;
   } catch (err) {
     console.error('MSW worker failed to start:', err);
   }
