@@ -91,4 +91,8 @@ enableMocking().then(() => {
       <App />
     </React.StrictMode>
   );
+  // Mark app ready to prevent FOUC once React mounts
+  if (typeof document !== 'undefined') {
+    document.body.classList.add('app-ready')
+  }
 });
