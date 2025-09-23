@@ -50,10 +50,10 @@ import App from './App.jsx';
 import './index.css';
 
 
-// Initialize MSW for API mocking (development only)
+// Initialize MSW for API mocking (browser only)
 async function enableMocking() {
-  // Skip in production or if window is undefined (SSR / Node)
-  if (import.meta.env.PROD || typeof window === 'undefined') return;
+  // Skip if not in a browser (SSR / Node)
+  if (typeof window === 'undefined') return;
 
   try {
     // Initialize database first
@@ -67,6 +67,10 @@ async function enableMocking() {
     const { worker } = await import('./services/mockApi.js');
     return worker.start({
       onUnhandledRequest: 'bypass', // allow real network requests for unhandled calls
+      serviceWorker: {
+        url: '/mockServiceWorker.js', // explicit path for prod hosting
+      },
+      quiet: true,
     });
   } catch (err) {
     console.error('MSW worker failed to start:', err);
